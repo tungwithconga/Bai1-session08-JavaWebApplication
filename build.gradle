@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'ra'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.13.2'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    compileOnly('jakarta.servlet:jakarta.servlet-api:6.1.0')
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+    // Starter Web: REST API, MVC
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Starter Thymeleaf: render HTML template
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+    // Starter Validation: Bean Validation JSR 380 (Hibernate Validator)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Starter cho các tính năng cơ bản (logging, i18n…)
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    // Thư viện bổ trợ để xử lý các biểu thức trong thông báo lỗi (EL)
+    implementation 'org.glassfish:jakarta.el:4.0.2'
+    // Source: https://mvnrepository.com/artifact/org.springframework/spring-webmvc
+    implementation 'org.springframework:spring-webmvc:6.1.10'
+}
+
+test {
+    useJUnitPlatform()
+}

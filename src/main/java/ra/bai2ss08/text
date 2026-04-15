@@ -1,0 +1,44 @@
+
+## 1. Vấn đề ban đầu
+- HR nhập tuổi 16 → dữ liệu không hợp lệ.
+- Controller có `bindingResult.hasErrors()` nhưng lại khai báo tham số theo thứ tự:
+  ```java
+  @Valid @ModelAttribute("employee") EmployeeDto employee,
+  Model model,
+  BindingResult bindingResult
+Quy tắc Spring MVC: BindingResult phải đứng ngay sau đối tượng có @Valid. Nếu không, Spring sẽ ném ra MethodArgumentNotValidException và trả về 400 Bad Request.
+
+Kết quả: HR thấy trang trắng báo lỗi, không biết sai ở đâu, dữ liệu nhập mất hết.
+
+2. Giải pháp
+Đặt BindingResult ngay sau đối tượng @Valid:
+
+java
+@Valid @ModelAttribute("employee") EmployeeDto employee,
+BindingResult bindingResult,
+Model model
+Khi dữ liệu không hợp lệ, Spring sẽ đưa lỗi vào bindingResult thay vì ném exception.
+
+Controller có thể kiểm tra bindingResult.hasErrors() và trả về lại form.
+
+3. Cách hiển thị lỗi với Thymeleaf
+Trong file employee-form.html, dùng cú pháp:
+
+html
+<div th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color:red"></div>
+Nếu HR nhập tuổi < 18 hoặc > 60, dòng chữ đỏ sẽ xuất hiện ngay dưới ô Age.
+
+Dữ liệu email và tuổi đã nhập vẫn giữ nguyên, HR chỉ cần sửa lại.
+
+4. Cấu trúc thư mục
+Code
+src/main/java/ra/bai2ss08/dto/EmployeeDto.java
+src/main/java/ra/bai2ss08/controller/EmployeeController.java
+src/main/resources/templates/employee-form.html
+src/main/resources/application.properties
+5. Kết quả
+HR nhập sai tuổi → form hiển thị lại với thông báo lỗi màu đỏ.
+
+Không còn trang trắng 400, dữ liệu không bị mất.
+
+Trải nghiệm người dùng được cải thiện rõ rệt.
